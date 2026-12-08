@@ -214,6 +214,18 @@ home_projects:
 # start: N      -> start (and loop back to) N seconds into the video
 # level: undergrad -> listed under "Undergraduate" (otherwise under "Graduate")
 home_courses:
+  - title: "GeoSafe: A Geometry-Adaptive Hamilton–Jacobi Reachability-Based Robust Safety Filter for Static Environments"
+    summary: ECE 792 · Fall 2026
+    video: Course_Projects/NCSU/ECE792-2026Fall/GeoSafe_demo.mp4
+    poster: Course_Projects/NCSU/ECE792-2026Fall/GeoSafe_demo-Thumbnail.jpg
+    links:
+      - name: Report
+        icon: material/file-document-outline
+        url: Course_Projects/NCSU/ECE792-2026Fall/GeoSafe_2026Fall_ECE792.pdf
+      - name: Video
+        icon: fontawesome/brands/youtube
+        url: https://www.youtube.com/watch?v=uXaqzN6hQOs
+    keywords: [Robust Safety Filter, Hamilton–Jacobi Reachability]
   - title: Safe Swing-up for Double-Pendulum-on-a-Cart via Constrained MPC and Direct Transcription
     summary: MAE 589 · Spring 2026
     video: Course_Projects/NCSU/MAE589-2026Spring/2026Spring_collocation_mpc_rollout.mp4
