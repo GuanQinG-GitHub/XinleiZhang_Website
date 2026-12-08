@@ -256,6 +256,36 @@
   .hp-card__fig video { object-fit: cover; background: #000; }
   .hp-card__fig video.fit-contain { object-fit: contain; background: #fff; }
   .hp-card__fig img.fit-contain { object-fit: contain; }
+  /* video controls: shown on hover (always on touch screens); Replay overlay when the clip ends */
+  .hp-vctl {
+    position: absolute; right: 8px; bottom: 8px; z-index: 2;
+    display: flex; gap: 6px;
+    opacity: 0; transition: opacity .2s ease;
+  }
+  .hp-card__fig:hover .hp-vctl,
+  .hp-card__fig:focus-within .hp-vctl { opacity: 1; }
+  @media (hover: none) { .hp-vctl { opacity: .85; } }
+  .hp-vbtn, .hp-vreplay {
+    border: 0; cursor: pointer; color: #fff;
+    background: rgba(0, 0, 0, .62);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    transition: background .15s ease;
+  }
+  .hp-vbtn:hover, .hp-vreplay:hover { background: rgba(0, 0, 0, .82); }
+  .hp-vbtn:focus-visible, .hp-vreplay:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hp-vbtn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; padding: 0; }
+  .hp-vbtn svg, .hp-vreplay svg { width: 18px; height: 18px; fill: currentColor; }
+  .hp-vbtn .ic-play { display: none; }
+  .hp-card__fig.is-paused .hp-vbtn .ic-play { display: block; }
+  .hp-card__fig.is-paused .hp-vbtn .ic-pause { display: none; }
+  .hp-vreplay {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    display: none; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px;
+    font: 600 14px/1 inherit; letter-spacing: .02em;
+  }
+  .hp-card__fig.is-ended .hp-vreplay { display: flex; }
+  .hp-card__fig.is-ended .hp-vctl { display: none; }
   .hp-courses {
     background:
       radial-gradient(circle at 100% 0%, rgba(255,152,0,.08), transparent 35%),
@@ -520,8 +550,21 @@
         <div class="hp-card__fig">
           {% if p.video %}
             <video{% if p.fit %} class="fit-{{ p.fit }}"{% endif %} src="{{ p.video | url }}{% if p.start %}#t={{ p.start }}{% endif %}"{% if p.poster %} poster="{{ p.poster | url }}"{% endif %}
-                   {% if p.start %}onended="this.currentTime={{ p.start }};this.play()"{% else %}loop{% endif %}
+                   data-start="{{ p.start or 0 }}"
                    autoplay muted playsinline preload="metadata" aria-label="{{ p.title }}"></video>
+            {# plays once; hover shows pause/play + replay, and a Replay button appears when it ends #}
+            <div class="hp-vctl">
+              <button type="button" class="hp-vbtn" data-act="toggle" aria-label="Pause video">
+                <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </button>
+              <button type="button" class="hp-vbtn" data-act="replay" aria-label="Replay video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+              </button>
+            </div>
+            <button type="button" class="hp-vreplay" data-act="replay" aria-label="Replay video">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Replay
+            </button>
           {% elif p.image %}
             <img{% if p.fit %} class="fit-{{ p.fit }}"{% endif %} src="{{ p.image | url }}" alt="{{ p.title }}" loading="lazy">
           {% else %}
@@ -657,6 +700,28 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+(function () {
+  // Card videos: autoplay once, then offer Replay; hover controls pause/play and restart.
+  document.querySelectorAll('.hp-card__fig video').forEach(function (v) {
+    var fig = v.parentNode, start = parseFloat(v.dataset.start) || 0;
+    var toggle = fig.querySelector('[data-act="toggle"]');
+    function sync() {
+      var paused = v.paused && !v.ended;
+      fig.classList.toggle('is-paused', paused);
+      fig.classList.toggle('is-ended', v.ended);
+      if (toggle) toggle.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+    }
+    ['play', 'playing', 'pause', 'ended'].forEach(function (e) { v.addEventListener(e, sync); });
+    fig.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      e.preventDefault();
+      if (b.dataset.act === 'toggle') { v.paused ? v.play() : v.pause(); }
+      else { v.currentTime = start; v.play(); }
+    });
+    sync();
+  });
 })();
 </script>
 {% endblock %}
