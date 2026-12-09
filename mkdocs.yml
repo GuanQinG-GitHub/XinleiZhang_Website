@@ -222,10 +222,13 @@ home_courses:
       - name: Report
         icon: material/file-document-outline
         url: Course_Projects/NCSU/ECE792-2026Fall/GeoSafe_2026Fall_ECE792.pdf
+      - name: Slides
+        icon: material/presentation
+        url: Course_Projects/NCSU/ECE792-2026Fall/GeoSafe_slides.pdf
       - name: Video
         icon: fontawesome/brands/youtube
         url: https://www.youtube.com/watch?v=uXaqzN6hQOs
-    keywords: [Robust Safety Filter, Hamilton–Jacobi Reachability]
+    keywords: [Adaptive Robust Safety Filter, Hamilton–Jacobi Reachability]
   - title: Safe Swing-up for Double-Pendulum-on-a-Cart via Constrained MPC and Direct Transcription
     summary: MAE 589 · Spring 2026
     video: Course_Projects/NCSU/MAE589-2026Spring/2026Spring_collocation_mpc_rollout.mp4
