@@ -68,6 +68,12 @@ nav:
          - DeepReach: Course_Notes/Research/HJ_Reachability/Computation_Methods/DeepReach.md
          - Minimax Actor–Critic RL: Course_Notes/Research/HJ_Reachability/Computation_Methods/Minimax_Actor_Critic_RL.md
      - Hopf–Lax Formula: Course_Notes/Research/Hopf_Lax_Formula.md
+   # Paper Reading: one page per paper under docs/Course_Notes/Paper_Reading/.
+   # Note sources live in PaperReadingNotes/<paper>/ (zh + .en.md; PDFs are git-ignored)
+   # and are pulled into the pages with pymdownx.snippets.
+   - Paper Reading:
+     - Course_Notes/Paper_Reading/index.md
+     - "TRUST (Karnik et al., 2026)": Course_Notes/Paper_Reading/2026Karnik.md
    - Misc:
      - Git: Course_Notes/Others/how_to_use_git.md
      - SSH: Course_Notes/Others/how_to_use_ssh.md
@@ -84,6 +90,10 @@ nav:
 #    - 0626Talk: Speech/0626_talk_Xinlei.md
 
   
+
+# Rebuild on `mkdocs serve` when a paper note changes
+watch:
+  - PaperReadingNotes
 
 # [UI]
 ## [top]
@@ -398,7 +408,8 @@ markdown_extensions:
       # https://squidfunk.github.io/mkdocs-material/setup/extensions/python-markdown-extensions/#+pymdownx.highlight.pygments_lang_class
       pygments_lang_class: true
   - pymdownx.inlinehilite
-  - pymdownx.snippets
+  - pymdownx.snippets:
+      check_paths: true  # fail the build if an included note file is missing
   - pymdownx.superfences
 
 
@@ -408,6 +419,7 @@ extra_javascript:
   # notice `curl https://polyfill.io/v3/polyfill.min.js?features=es6 > docs/mkdocs/javascripts/polyfill.min.js && curl https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js > docs/mkdocs/javascripts/tex-mml-chtml.js` not works... because there are other resources that need to load
   # KaTeX renders much faster than MathJax: https://squidfunk.github.io/mkdocs-material/reference/math/#katex
   - mkdocs/javascripts/katex.js
+  - mkdocs/javascripts/lang-switch.js
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js
 

@@ -2,3 +2,5 @@ site/
 
 *.pptx
 *.ppt
+# Paper PDFs stay local; only the reading notes are committed
+PaperReadingNotes/**/*.pdf

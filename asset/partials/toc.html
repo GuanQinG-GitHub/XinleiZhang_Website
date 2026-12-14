@@ -1,0 +1,37 @@
+{#-
+  Override of mkdocs-material's partials/toc.html.
+  Upstream shows only the children of the first H1. Bilingual notes (Paper
+  Reading) have one H1 per language, so collect the children of every H1;
+  lang-switch.js hides the entries of the language not shown.
+  Pages with a single H1 render exactly as upstream.
+-#}
+{% set title = lang.t("toc") %}
+{% if config.mdx_configs.toc and config.mdx_configs.toc.title %}
+  {% set title = config.mdx_configs.toc.title %}
+{% endif %}
+<nav class="md-nav md-nav--secondary" aria-label="{{ title | e }}">
+  {% set toc = page.toc %}
+  {% set first = toc | first %}
+  {% if first and first.level == 1 %}
+    {% set ns = namespace(items=[]) %}
+    {% for item in page.toc %}
+      {% if item.level == 1 %}
+        {% set ns.items = ns.items + (item.children | list) %}
+      {% else %}
+        {% set ns.items = ns.items + [item] %}
+      {% endif %}
+    {% endfor %}
+    {% set toc = ns.items %}
+  {% endif %}
+  {% if toc %}
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      {{ title }}
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      {% for toc_item in toc %}
+        {% include "partials/toc-item.html" %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+</nav>

@@ -37,3 +37,29 @@ body, input, button, select, textarea,
 .md-tabs__item {
   height: 2.8rem;
 }
+
+/* Language switch for bilingual notes (see javascripts/lang-switch.js) */
+html:not([data-note-lang="zh"]) .lang-block[data-lang="zh"],
+html[data-note-lang="zh"] .lang-block[data-lang="en"] {
+  display: none;
+}
+.lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: .4rem;
+  margin-bottom: .5rem;
+}
+.lang-switch button {
+  font: inherit;
+  font-size: .75rem;
+  padding: .2rem .8rem;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 1rem;
+  color: var(--md-primary-fg-color);
+  background: transparent;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+}
