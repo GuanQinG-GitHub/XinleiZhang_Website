@@ -1,6 +1,6 @@
 # Paper Reading Notes — pipeline for adding a paper to the website
 
-This file is the guide for a Claude Code session (or a person) turning a new paper subfolder into a page under **Random Notes → Paper Reading** on the site. Follow the steps in order. The finished example to copy is `2026Karnik/`, which becomes `docs/Course_Notes/Paper_Reading/2026Karnik.md`.
+This file is the guide for a Claude Code session (or a person) turning a new paper subfolder into a page under **Random Notes → Paper Reading** on the site. Follow the steps in order. Finished examples: `2026Karnik/` (Chinese original), which becomes `docs/Course_Notes/Paper_Reading/2026Karnik.md`, and `2026WMPSF/` (English original + an extra demo note), which becomes `docs/Course_Notes/Paper_Reading/2026WMPSF.md`.
 
 ## How it fits together
 
@@ -9,6 +9,9 @@ PaperReadingNotes/<Folder>/            ← source of truth, edited by Xinlei
   <Folder>.pdf                         ← paper PDF: local only, git-ignored (PaperReadingNotes/**/*.pdf)
   <Note>.md                            ← original note, usually in Chinese
   <Note>.en.md                         ← English translation (made in step 2)
+                                         (if the original is in English: <Note>.zh.md, the Chinese translation)
+  <Extra>.md / <Extra>.zh.md           ← optional extra notes in both languages, appended to the same page
+                                         (e.g. 2026WMPSF/WMPSF-Demo.md, a guide to the project page's interactive demo)
 
 docs/Course_Notes/Paper_Reading/
   index.md                             ← list of all papers (one row per language)
@@ -31,13 +34,20 @@ The page itself holds no note text. `--8<--` snippet lines include the two note 
 - Read the note in full. Get the paper title, authors, year, and a short name (method name such as `TRUST`, or else the first author). If the note doesn't name the paper and give a link, ask for one, because the PDF is not committed.
 - Folder naming convention: `<Year><FirstAuthorSurname>`, e.g. `2026Karnik`. Use the folder name as given; don't rename it.
 
-### 2. Write the English translation → `<Note>.en.md` (same folder, same base name + `.en`)
+### 2. Write the translation → `<Note>.en.md` (or `<Note>.zh.md` if the original is English)
+Same folder, same base name plus the language suffix. The original file is never renamed or edited. The rules below are written for zh → en; for en → zh, apply them in reverse (keep English paper titles, author names and standard abbreviations; give a Chinese term with the English in parentheses the first time it appears, e.g. 后备策略（fallback）).
 - Translate everything, keeping exactly the same structure: same headings and numbering, same tables (columns, alignment markers such as `---:`), same blockquote callouts, the same bold emphasis.
 - Keep **all math byte-for-byte** (`$...$`, `$$...$$` blocks), keep every URL, and keep numbers, units and citations (Fig./Table/Eq. numbers) unchanged.
 - Paper titles, author names and English technical terms that appear in the original stay as they are. Chinese terms that have a standard English name use it (e.g. 思维链 → chain-of-thought, 反向可达管 → backward reachable tube).
 - Write in natural academic English; don't translate word for word. Keep the original's hedging: statements like "教学假设" or "论文未证明" must keep that exact strength (illustrative assumption; the paper does not prove).
 - Full-width section separators in headings (`｜`) become ` | `. The full-width space after a bold callout label (`**核心结论**　`) can stay.
-- If the note is already in English, ask whether a Chinese version is wanted. The page works with one language too: use a single `lang-block` and still keep the wrapper.
+- Every page is bilingual by default. Only if Xinlei says a paper should stay in one language, use a single `lang-block` and still keep the wrapper.
+
+### 2b. (Optional) Extra notes, e.g. the paper's project page or demo
+If Xinlei asks for an extra note (for example about an interactive demo on the project page), write it as `<Extra>.md` in English and `<Extra>.zh.md` in Chinese in the same folder. Start it at `##` (no `#` title) so it continues the page and fits into its table of contents. Rules for writing it:
+- Find the project page in the paper (the arXiv abstract page, its HTML version `arxiv.org/html/<id>`, or the PDF's first page). Web-fetch tools often can't see JS-rendered demos, so also `curl` the page into the scratchpad and read its visible text, `aria-label`s and script asset names to get the real controls and legends.
+- Describe only what the page actually shows; never invent episode-specific content. Where something is a reading suggestion ("check whether …"), say so.
+- Link the exact section anchors, map each on-screen element to the note's notation (a table works well), and state any caveat the page itself gives.
 
 ### 3. Create the wrapper page `docs/Course_Notes/Paper_Reading/<Folder>.md`
 Copy this template; only the title and the two paths change:
@@ -62,7 +72,7 @@ title: "<ShortName>: <short paper title> (<FirstAuthor> et al., <Year>)"
 </div>
 ```
 
-The blank lines around the `--8<--` lines and the `markdown` attribute are required. Without them the note renders as raw text.
+If the original is English, the `en` block includes `<Note>.md` and the `zh` block `<Note>.zh.md`. Extra notes go as further `--8<--` lines in each block, each separated by a blank line (see `2026WMPSF.md`). The blank lines around the `--8<--` lines and the `markdown` attribute are required. Without them the note renders as raw text.
 
 ### 4. Register the page
 - **`mkdocs.yml` nav**, under `Random Notes → Paper Reading`, after the index. Order is newest year first; within a year, newest addition first:
@@ -93,7 +103,7 @@ NO_MKDOCS_2_WARNING=1 <scratchpad>/venv/bin/mkdocs build -d <scratchpad>/site
 
 ### 6. Commit (only after Xinlei approves the preview)
 - `git check-ignore PaperReadingNotes/<Folder>/*.pdf` must report the PDF as ignored. **Never commit PDFs** from this folder.
-- Stage only these files: `PaperReadingNotes/<Folder>/<Note>.md`, `<Note>.en.md`, `docs/Course_Notes/Paper_Reading/<Folder>.md`, `docs/Course_Notes/Paper_Reading/index.md` and `mkdocs.yml`. Don't stage `.DS_Store` or other untracked files in the repo root (`.tex`, `.mp4`, unrelated PDFs).
+- Stage only these files: `PaperReadingNotes/<Folder>/<Note>.md`, its translation (`<Note>.en.md` or `<Note>.zh.md`), any extra notes, `docs/Course_Notes/Paper_Reading/<Folder>.md`, `docs/Course_Notes/Paper_Reading/index.md` and `mkdocs.yml`. Don't stage `.DS_Store` or other untracked files in the repo root (`.tex`, `.mp4`, unrelated PDFs).
 - Commit message style: `Add paper reading note: <ShortName> (<FirstAuthor> et al., <Year>)`.
 - Pushing to `main` deploys the site through GitHub Actions, so push only when Xinlei asks.
 
