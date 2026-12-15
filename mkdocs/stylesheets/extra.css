@@ -1,0 +1,65 @@
+/* Tighten spacing around display equations (KaTeX + arithmatex) */
+.md-typeset div.arithmatex > span {
+  display: block;
+}
+
+.md-typeset div.arithmatex .katex-display {
+  margin: 0;
+  padding: 0.2em 0;
+}
+
+/* Allow horizontal scroll for wide equations, but no stray vertical scrollbar */
+.md-typeset div.arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Site-wide font: Times New Roman */
+:root {
+  --md-text-font: "Times New Roman";
+  --md-text-font-family: "Times New Roman", Times, serif;
+  --md-code-font-family: "Times New Roman", Times, serif;
+}
+body, input, button, select, textarea,
+.md-typeset, .md-header, .md-tabs, .md-nav, .md-search__input, .md-footer {
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Larger header title and navigation tabs (Times New Roman reads small) */
+.md-header__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.md-tabs__link {
+  font-size: .9rem;
+  margin-top: .5rem;
+}
+.md-tabs__item {
+  height: 2.8rem;
+}
+
+/* Language switch for bilingual notes (see javascripts/lang-switch.js) */
+html:not([data-note-lang="zh"]) .lang-block[data-lang="zh"],
+html[data-note-lang="zh"] .lang-block[data-lang="en"] {
+  display: none;
+}
+.lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: .4rem;
+  margin-bottom: .5rem;
+}
+.lang-switch button {
+  font: inherit;
+  font-size: .75rem;
+  padding: .2rem .8rem;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 1rem;
+  color: var(--md-primary-fg-color);
+  background: transparent;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+}

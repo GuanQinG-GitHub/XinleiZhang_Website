@@ -1,0 +1,2689 @@
+<!-- Elements added to "main.html" will be displayed on all pages -->
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Xinlei's Personal Website">
+      
+      
+        <meta name="author" content="Xinlei">
+      
+      
+        <link rel="canonical" href="https://guanqing-github.github.io/personal-wbsite/Course_Notes/Paper_Reading/2026Karnik/">
+      
+      
+        <link rel="prev" href="../2026WMPSF/">
+      
+      
+        <link rel="next" href="../2019DeepSDF/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>TRUST: Monitoring and Steering CoT in VLA Policies (Karnik et al., 2026) - Xinlei's Page</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../mkdocs/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    <!-- main.html | Added "navigation.instant" support -->
+    <link rel="canonical" href=".">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#does-correcting-a-vlas-reasoning-make-the-robot-act-correctly" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Xinlei&#39;s Page" class="md-header__button md-logo" aria-label="Xinlei's Page" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Xinlei's Page
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TRUST: Monitoring and Steering CoT in VLA Policies (Karnik et al., 2026)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="切换至夜间模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至夜间模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="切换至日间模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至日间模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../Research/HJ_Reachability/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Random Notes
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Xinlei&#39;s Page" class="md-nav__button md-logo" aria-label="Xinlei's Page" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Xinlei's Page
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Random Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Random Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Research/HJ_Reachability/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HJ Reachability
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HJ Reachability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/HJ_Reachability/Problem_Definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem Definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Research/HJ_Reachability/Computation_Methods/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computation Methods
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Computation Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/HJ_Reachability/Computation_Methods/DeepReach/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepReach
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/HJ_Reachability/Computation_Methods/Minimax_Actor_Critic_RL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minimax Actor–Critic RL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/Hopf_Lax_Formula/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hopf–Lax Formula
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper Reading
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paper Reading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026WMPSF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WMPSF (Bland et al., 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TRUST (Karnik et al., 2026)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TRUST (Karnik et al., 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+        
+      
+    
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-research-question-if-the-reasoning-is-fixed-does-the-action-follow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Research Question | If the reasoning is fixed, does the action follow?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-method-how-does-trust-steer-the-next-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Method | How does TRUST steer the next token?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Method | How does TRUST steer the next token?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-learning-the-value-function-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Learning the value function offline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-online-monitoring-and-selective-intervention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Online monitoring and selective intervention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-reweighting-candidate-probabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Reweighting candidate probabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-worked-example-from-lane-judgment-to-driving-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Worked Example | From lane judgment to driving trajectory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Worked Example | From lane judgment to driving trajectory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-what-follows-from-the-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 What follows from the formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-what-needs-extra-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 What needs extra assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-how-does-the-paper-test-actionability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. How does the paper test actionability?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. How does the paper test actionability?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-driving-after-saying-brake-does-the-car-slow-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Driving | After saying "brake", does the car slow down?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-manipulation-with-better-reasoning-does-the-gripper-follow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Manipulation | With better reasoning, does the gripper follow?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-paired-interventions-why-does-changing-the-text-change-the-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Paired interventions | Why does changing the text change the action?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-relation-to-hamiltonjacobi-reachability-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Relation to Hamilton–Jacobi Reachability Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Relation to Hamilton–Jacobi Reachability Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discussion-can-the-safety-transfer-from-reasoning-to-action-be-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion | Can the safety transfer from reasoning to action be checked?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-paper-and-further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Paper and Further Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 研究问题｜推理能改对，动作会跟着变吗？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-trust-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 研究方法｜TRUST 如何引导下一个 token？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 研究方法｜TRUST 如何引导下一个 token？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 离线学习价值函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 在线监控与选择性干预
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 调整候选概率
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 数值示例｜从车道判断到驾驶轨迹
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 数值示例｜从车道判断到驾驶轨迹">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 能从公式算出的部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 需要另作假设的部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 论文怎样检验行动有效性？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 论文怎样检验行动有效性？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 自动驾驶｜说要刹车后，车速有没有下降？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 机械臂｜推理更准确后，夹爪有没有照做？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 配对干预｜改变文字内容，动作为什么会变？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-hamiltonjacobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 与 Hamilton–Jacobi 可达性分析的关系
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 与 Hamilton–Jacobi 可达性分析的关系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        讨论延伸｜能否检验从推理到动作的安全传递？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 原文与延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2019DeepSDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepSDF (Park et al., 2019)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_matlab_GPU_toolbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matlab GPU Toolbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+        
+      
+    
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-research-question-if-the-reasoning-is-fixed-does-the-action-follow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Research Question | If the reasoning is fixed, does the action follow?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-method-how-does-trust-steer-the-next-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Method | How does TRUST steer the next token?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Method | How does TRUST steer the next token?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-learning-the-value-function-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Learning the value function offline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-online-monitoring-and-selective-intervention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Online monitoring and selective intervention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-reweighting-candidate-probabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Reweighting candidate probabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-worked-example-from-lane-judgment-to-driving-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Worked Example | From lane judgment to driving trajectory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Worked Example | From lane judgment to driving trajectory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-what-follows-from-the-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 What follows from the formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-what-needs-extra-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 What needs extra assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-how-does-the-paper-test-actionability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. How does the paper test actionability?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. How does the paper test actionability?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-driving-after-saying-brake-does-the-car-slow-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Driving | After saying "brake", does the car slow down?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-manipulation-with-better-reasoning-does-the-gripper-follow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Manipulation | With better reasoning, does the gripper follow?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-paired-interventions-why-does-changing-the-text-change-the-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Paired interventions | Why does changing the text change the action?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-relation-to-hamiltonjacobi-reachability-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Relation to Hamilton–Jacobi Reachability Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Relation to Hamilton–Jacobi Reachability Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discussion-can-the-safety-transfer-from-reasoning-to-action-be-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion | Can the safety transfer from reasoning to action be checked?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-paper-and-further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Paper and Further Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 研究问题｜推理能改对，动作会跟着变吗？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-trust-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 研究方法｜TRUST 如何引导下一个 token？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 研究方法｜TRUST 如何引导下一个 token？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 离线学习价值函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 在线监控与选择性干预
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 调整候选概率
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 数值示例｜从车道判断到驾驶轨迹
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 数值示例｜从车道判断到驾驶轨迹">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 能从公式算出的部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 需要另作假设的部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 论文怎样检验行动有效性？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 论文怎样检验行动有效性？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 自动驾驶｜说要刹车后，车速有没有下降？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 机械臂｜推理更准确后，夹爪有没有照做？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 配对干预｜改变文字内容，动作为什么会变？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-hamiltonjacobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 与 Hamilton–Jacobi 可达性分析的关系
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 与 Hamilton–Jacobi 可达性分析的关系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        讨论延伸｜能否检验从推理到动作的安全传递？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 原文与延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- Content lives in PaperReadingNotes/2026Karnik/ (zh original + en translation); the PDF is not committed. -->
+
+<div class="lang-block" data-lang="en">
+<h1 id="does-correcting-a-vlas-reasoning-make-the-robot-act-correctly">Does Correcting a VLA's Reasoning Make the Robot Act Correctly?</h1>
+<p><strong>Reading notes on TRUST | research question, method, and a worked example</strong></p>
+<p>Sathwik Karnik, Joseph JR. Lee, Aryaman Gupta, Somil Bansal (2026)<br />
+<em>When Reasoning Helps Action: Monitoring and Steering Chain-of-Thought in Vision-Language-Action Policies</em><br />
+<a href="https://arxiv.org/pdf/2610.00601">Paper PDF</a> · <a href="https://s-karnik.github.io/trust-reasoning-project-page/">Project page and demos</a></p>
+<blockquote>
+<p><strong>Key takeaway</strong>　TRUST can correct some errors while the reasoning is still being generated. After correction, the driving model slows down more often in line with its stated braking intent, and the collision rate on hard scenarios drops. For the manipulation model, its judgment of the grasp state improves substantially, but task success does not change significantly. When evaluating interventions on reasoning, the text, the action, and the final outcome have to be checked separately.</p>
+</blockquote>
+<h2 id="1-research-question-if-the-reasoning-is-fixed-does-the-action-follow">1. Research Question | If the reasoning is fixed, does the action follow?</h2>
+<p>Some vision-language-action models (VLAs) generate a piece of intermediate text before outputting an action, describing what they see, how they judge the current state, and what they plan to do next. This observable text is called the <strong>chain-of-thought</strong> (CoT). Fluent and plausible text alone does not tell us how much the model actually relies on it when making decisions.</p>
+<p>Take the scene in Fig. 2 of the paper: the road ahead curves to the right and a van is in the adjacent lane. The original model, however, believes the van is blocking the ego lane. After TRUST steering, the model shifts its attention to adjusting speed for the right-hand curve. This example raises two questions that can be tested separately.</p>
+<table>
+<thead>
+<tr>
+<th>Research question</th>
+<th>How to test it in the van scene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctability</td>
+<td>Can we detect the error tendency before the reasoning finishes, and steer the model to judge the van's lane correctly?</td>
+</tr>
+<tr>
+<td>Actionability</td>
+<td>Once the lane judgment is corrected, does the generated driving trajectory change accordingly, in the direction a curve requires?</td>
+</tr>
+</tbody>
+</table>
+<p>Let <span class="arithmatex">\(o\)</span> denote the observation and task information, <span class="arithmatex">\(r\)</span> the full reasoning, and <span class="arithmatex">\(u\)</span> the action sequence. The decision process can be written as</p>
+<div class="arithmatex">\[
+r\sim\pi_{\mathrm{reason}}(\cdot\mid o),\qquad
+u\sim\pi_{\mathrm{action}}(\cdot\mid o,r).
+\]</div>
+<p>The action module can also use the observation <span class="arithmatex">\(o\)</span>. Even if the action changes after <span class="arithmatex">\(r\)</span> is changed, we still need to check whether the change matches the intent expressed in the text. For example, after changing "release" to "grasp", we should check whether the gripper closes; seeing that the arm moved is not enough.</p>
+<h2 id="2-method-how-does-trust-steer-the-next-token">2. Method | How does TRUST steer the next token?</h2>
+<p>TRUST stands for <em>Token-level Reward for Utility-Steered Chain-of-Thought</em>. It keeps the original VLA parameters frozen and trains a separate value model that decides, during generation, when to intervene and how to reweight the candidate tokens.</p>
+<h3 id="21-learning-the-value-function-offline">2.1 Learning the value function offline</h3>
+<p>The authors collect complete reasoning traces generated by the VLA, use a vision-language model with the scene to judge whether each is correct, and use that outcome to supervise reasoning prefixes of different lengths. Let <span class="arithmatex">\(r_{1:t}\)</span> be the first <span class="arithmatex">\(t\)</span> generated tokens, and <span class="arithmatex">\(Y=1\)</span> mean the complete reasoning is judged correct. The value model's target is</p>
+<div class="arithmatex">\[
+V_\theta(o,r_{1:t})\approx P(Y=1\mid o,r_{1:t}).
+\]</div>
+<p>This value estimates <strong>the probability that the completed reasoning will be judged correct</strong>. It depends on the judge model and the training data distribution, and cannot be read directly as the probability that the vehicle avoids a collision.</p>
+<h3 id="22-online-monitoring-and-selective-intervention">2.2 Online monitoring and selective intervention</h3>
+<p>After each token is generated, TRUST scores the current prefix. If the score is at least the threshold <span class="arithmatex">\(\delta\)</span>, generation continues with the original policy. If it falls below the threshold, Value-Augmented Sampling (VAS) is triggered. The authors calibrate the threshold on a validation set.</p>
+<h3 id="23-reweighting-candidate-probabilities">2.3 Reweighting candidate probabilities</h3>
+<p>Take the <span class="arithmatex">\(K\)</span> most likely candidates under the original policy. For candidate <span class="arithmatex">\(a_i\)</span>, append it to the existing text and compute the score <span class="arithmatex">\(V_i\)</span> of the extended prefix. With original probability <span class="arithmatex">\(p_i\)</span> and intervention strength <span class="arithmatex">\(\beta\)</span>, Eq. (2) of the paper, when the intervention is active, can be equivalently written as</p>
+<div class="arithmatex">\[
+g_i=\log\frac{V_i}{1-V_i},\qquad
+w_i=p_i\exp(\beta g_i),\qquad
+\tilde p_i=\frac{w_i}{\sum_{j=1}^{K} w_j}.
+\]</div>
+<p>The paper centers <span class="arithmatex">\(g_i\)</span>. Subtracting the same constant from all candidates yields a common factor that cancels during normalization. The system samples the next token from the new distribution and returns to the monitoring step. Once reasoning is complete, the original action module generates the trajectory. The driving experiments use <span class="arithmatex">\(K=10\)</span> and <span class="arithmatex">\(\beta=15\)</span>.</p>
+<h2 id="3-worked-example-from-lane-judgment-to-driving-trajectory">3. Worked Example | From lane judgment to driving trajectory</h2>
+<blockquote>
+<p><strong>Data scope</strong>　The van-and-right-curve scene is from Fig. 2 of the paper. The prefix, probabilities, scores, threshold, and motion parameters below are illustrative assumptions. To keep the arithmetic manageable, three phrases are treated as three candidates; the real model samples token by token.</p>
+</blockquote>
+<h3 id="31-what-follows-from-the-formula">3.1 What follows from the formula</h3>
+<p>Suppose the model has generated "The van is in the …", and the current prefix scores <span class="arithmatex">\(0.35\)</span>, below the example threshold <span class="arithmatex">\(\delta=0.60\)</span>, so intervention is triggered. Take <span class="arithmatex">\(\beta=1\)</span> first, so <span class="arithmatex">\(w_i=p_iV_i/(1-V_i)\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th style="text-align: right;">Original prob. <span class="arithmatex">\(p_i\)</span></th>
+<th style="text-align: right;">Extended-prefix score <span class="arithmatex">\(V_i\)</span></th>
+<th style="text-align: right;">Unnormalized weight <span class="arithmatex">\(w_i\)</span></th>
+<th style="text-align: right;">New prob.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ego lane</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.07778</td>
+<td style="text-align: right;">1.61%</td>
+</tr>
+<tr>
+<td>adjacent lane</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">4.75000</td>
+<td style="text-align: right;"><strong>98.13%</strong></td>
+</tr>
+<tr>
+<td>intersection</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.01250</td>
+<td style="text-align: right;">0.26%</td>
+</tr>
+</tbody>
+</table>
+<p>For "adjacent lane", compute the weight first, then divide by the sum of all weights.</p>
+<div class="arithmatex">\[
+w_2=0.25\times\frac{0.95}{0.05}=4.75
+\]</div>
+<div class="arithmatex">\[
+\tilde p_2=\frac{4.75}{0.07778+4.75+0.01250}
+\approx 98.13\%.
+\]</div>
+<p>With the same three candidates and scores, raising <span class="arithmatex">\(\beta\)</span> to 15 as in the driving experiments pushes the probability of "adjacent lane" even closer to 100%. Here <strong>98.13% is only the probability of picking this candidate at this step</strong>. It is neither the correctness rate of the whole reasoning nor the probability of taking the curve safely.</p>
+<h3 id="32-what-needs-extra-assumptions">3.2 What needs extra assumptions</h3>
+<p>Assume an initial speed <span class="arithmatex">\(v_0=15\)</span> m/s (54 km/h). To isolate the longitudinal difference, assume the trajectory has constant acceleration <span class="arithmatex">\(-4\)</span> m/s² when the van is wrongly judged to block the lane, and <span class="arithmatex">\(-1\)</span> m/s² once the adjacent lane is correctly identified. Ignoring lateral motion, use the constant-acceleration formulas</p>
+<div class="arithmatex">\[
+v(t)=v_0+at,\qquad s(t)=v_0t+\tfrac12at^2.
+\]</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Time (s)</th>
+<th style="text-align: right;">Speed, misjudged (m/s)</th>
+<th style="text-align: right;">Speed, corrected (m/s)</th>
+<th style="text-align: right;">Distance, misjudged (m)</th>
+<th style="text-align: right;">Distance, corrected (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">14.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">40.5</td>
+</tr>
+</tbody>
+</table>
+<p>After 3 seconds, the two hypothetical trajectories differ by 9 m/s in speed and 13.5 m in distance. <strong>These differences come from the assumed accelerations and cannot be derived from 98.13%.</strong> Nor can a longer distance alone tell us the curve was taken more safely. To know how the real model responds, its generated actions must be measured.</p>
+<h2 id="4-how-does-the-paper-test-actionability">4. How does the paper test actionability?</h2>
+<p>In closed-loop simulation, the authors analyze intent–action consistency, run reasoning-substitution experiments, and compare task outcomes. The numbers below are reported by the paper and are separate from the hand-worked example above.</p>
+<h3 id="41-driving-after-saying-brake-does-the-car-slow-down">4.1 Driving | After saying "brake", does the car slow down?</h3>
+<p>The authors evaluate Alpamayo 1.5 in AlpaSim, detect braking intent in the reasoning, and estimate the speed change from the subsequent vehicle poses. The evaluation covers 888 clips, 300 of which are hard clips selected because the original policy's maximum trajectory deviation exceeds 30 m. The scope of each metric is shown below (Fig. 3 and Table II of the paper).</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Original policy</th>
+<th style="text-align: right;">TRUST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reasoning correctness (independent evaluation)</td>
+<td style="text-align: right;">75.9%</td>
+<td style="text-align: right;">90.0%</td>
+</tr>
+<tr>
+<td>Braking-intent occurrences (hard subset)</td>
+<td style="text-align: right;">2,701</td>
+<td style="text-align: right;">6,066</td>
+</tr>
+<tr>
+<td>Mean speed excess over the reference trajectory (hard subset)</td>
+<td style="text-align: right;">2.57 m/s</td>
+<td style="text-align: right;">2.27 m/s</td>
+</tr>
+<tr>
+<td>Collision rate (hard subset)</td>
+<td style="text-align: right;">15.33%</td>
+<td style="text-align: right;">10.67%</td>
+</tr>
+<tr>
+<td>Max trajectory deviation (hard subset)</td>
+<td style="text-align: right;">67.33 m</td>
+<td style="text-align: right;">59.56 m</td>
+</tr>
+</tbody>
+</table>
+<p>The authors also observe a larger cumulative deceleration after braking intent appears. The collision rate on the hard subset drops by <strong>4.66 percentage points</strong>, a relative reduction of about <strong>30.4%</strong>. These results support that, in the tested scenarios, the model adjusts its actions according to the corrected intent. Since the number of braking-intent occurrences also changed, the cumulative quantity cannot show that each individual braking event became stronger.</p>
+<h3 id="42-manipulation-with-better-reasoning-does-the-gripper-follow">4.2 Manipulation | With better reasoning, does the gripper follow?</h3>
+<p>In LIBERO-Plus, the authors check how the gripper of DeepThinkVLA changes after it expresses a grasp or release intent. With a motion threshold of 2 mm, grasping corresponds to closing and releasing to opening. In the table below, the first two rows measure the text, the middle three measure the action, and the last row measures the whole task.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Original policy</th>
+<th style="text-align: right;">TRUST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grasp-state judgment correctness</td>
+<td style="text-align: right;">69.3%</td>
+<td style="text-align: right;">90.2%</td>
+</tr>
+<tr>
+<td>Action-choice description correctness</td>
+<td style="text-align: right;">68.8%</td>
+<td style="text-align: right;">85.9%</td>
+</tr>
+<tr>
+<td>Gripper action consistent with intent</td>
+<td style="text-align: right;">9.0%</td>
+<td style="text-align: right;">14.0%</td>
+</tr>
+<tr>
+<td>Gripper action opposite to intent</td>
+<td style="text-align: right;">14.9%</td>
+<td style="text-align: right;">10.4%</td>
+</tr>
+<tr>
+<td>Gripper change below threshold</td>
+<td style="text-align: right;">76.1%</td>
+<td style="text-align: right;">75.6%</td>
+</tr>
+<tr>
+<td>Success rate over 1,509 closed-loop tasks</td>
+<td style="text-align: right;">78.86%</td>
+<td style="text-align: right;">78.26%</td>
+</tr>
+</tbody>
+</table>
+<p>Although the text judgments improve, the share of gripper actions matching the intent rises by only 5 percentage points, and about three quarters of the clips still show no motion above the threshold. The change in overall task success is not statistically significant.</p>
+<h3 id="43-paired-interventions-why-does-changing-the-text-change-the-action">4.3 Paired interventions | Why does changing the text change the action?</h3>
+<p>In a separate set of 100 paired tasks, the authors actively replace the reasoning text and compare conditions including original reasoning, correct reasoning, semantic inversion, gibberish, and removed reasoning. Some results from Table IV:</p>
+<table>
+<thead>
+<tr>
+<th>Reasoning condition</th>
+<th style="text-align: right;">Original</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Gibberish</th>
+<th style="text-align: right;">Removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task success rate</td>
+<td style="text-align: right;">86%</td>
+<td style="text-align: right;">89%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">91%</td>
+</tr>
+</tbody>
+</table>
+<p>None of the paired differences from the original reasoning is statistically significant, so one cannot conclude that removing reasoning is better. After the text is replaced, 18.6%–26.7% of the tested action segments show a different gripper command, but the change in how close the arm gets to the target is at most 1.3 mm and not significant.</p>
+<p><strong>This control experiment separates two things.</strong> Changing the text may affect the action output. To claim the model follows the meaning of the text, we would need to see the action change consistently in the specified direction. The paper provides interventional evidence in simulation, but gives no mathematical guarantee of this transfer and does not validate it on a real vehicle or a physical robot arm.</p>
+<h2 id="5-relation-to-hamiltonjacobi-reachability-analysis">5. Relation to Hamilton–Jacobi Reachability Analysis</h2>
+<p>TRUST and safety controllers based on Hamilton–Jacobi reachability (HJR) both use a value function at runtime to decide when to intervene. But they answer different questions.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>TRUST</th>
+<th>Typical robust HJ avoid problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object of interest</td>
+<td>Observation and partial reasoning</td>
+<td>Dynamical state, control, and bounded disturbance</td>
+</tr>
+<tr>
+<td>Meaning of the value</td>
+<td>Probability the final reasoning is judged correct</td>
+<td>Safety margin that can be maintained under worst-case disturbance</td>
+</tr>
+<tr>
+<td>How it is obtained</td>
+<td>Offline supervised learning and online sampling</td>
+<td>Solving the HJI equation or variational inequality from the dynamics and target set</td>
+</tr>
+<tr>
+<td>Intervention criterion</td>
+<td>Score threshold calibrated on a validation set</td>
+<td>Reachable-set boundary or safe-control constraint</td>
+</tr>
+<tr>
+<td>Evidence and guarantees</td>
+<td>Performance under the given experimental conditions</td>
+<td>Formal conclusions conditioned on assumptions about dynamics, disturbance, solver accuracy, etc.</td>
+</tr>
+</tbody>
+</table>
+<p>TRUST does not compute a backward reachable tube (BRT). <strong>BRT-Align</strong>, from the same group, explicitly treats language generation as a dynamical system in latent space and uses backward reachability to assess worst-case generation trajectories. The two works are worth reading side by side.</p>
+<h3 id="discussion-can-the-safety-transfer-from-reasoning-to-action-be-checked">Discussion | Can the safety transfer from reasoning to action be checked?</h3>
+<p>The following is a research idea raised in discussion; the paper does not prove this condition. Let <span class="arithmatex">\(\mathcal R_{\mathrm{correct}}(o)\)</span> be the set of reasonings consistent with the current observation and judged correct. For a deterministic action module, the corresponding set of control outputs is</p>
+<div class="arithmatex">\[
+\mathcal U_R(o)=
+\{\pi_{\mathrm{action}}(o,r)\mid r\in\mathcal R_{\mathrm{correct}}(o)\}.
+\]</div>
+<p>If, on the same control time scale, reachability analysis could give the safe control set <span class="arithmatex">\(\mathcal U_{\mathrm{safe}}(x)\)</span> at physical state <span class="arithmatex">\(x\)</span>, one could study the inclusion</p>
+<div class="arithmatex">\[
+\mathcal U_R(o)\subseteq \mathcal U_{\mathrm{safe}}(x).
+\]</div>
+<p>This condition checks whether all relevant outputs satisfy the safety constraint. By itself it does not prove that the action faithfully executes the language intent, since many different actions may all be safe. Deriving closed-loop safety would further require handling observation uncertainty, stochastic action outputs, model error, and whether the constraint remains satisfiable at later times.</p>
+<h2 id="6-paper-and-further-reading">6. Paper and Further Reading</h2>
+<ol>
+<li>Karnik et al., <a href="https://arxiv.org/pdf/2610.00601">When Reasoning Helps Action</a>. Eq. (2) gives the sampling method, Fig. 2 shows the lane misjudgment, Fig. 3 analyzes braking behavior, and Tables II–IV report closed-loop results and reasoning-substitution experiments.</li>
+<li><a href="https://s-karnik.github.io/trust-reasoning-project-page/">Project page</a>. Compare how the car and the robot arm react differently after the reasoning is corrected.</li>
+<li>Bansal et al., <a href="https://arxiv.org/abs/1709.07523">Hamilton-Jacobi Reachability: A Brief Overview and Recent Advances</a>. For backward reachable sets, dynamics, and worst-case analysis.</li>
+<li>Karnik and Bansal, <a href="https://arxiv.org/abs/2509.21528">Preemptive Detection and Steering of LLM Misalignment via Latent Reachability</a>. For how BRT-Align applies reachability analysis to language generation.</li>
+</ol>
+</div>
+<div class="lang-block" data-lang="zh">
+<h1 id="vla">纠正 VLA 的推理，能让机器人做对动作吗？</h1>
+<p><strong>TRUST 论文阅读笔记｜研究问题、方法与数值示例</strong></p>
+<p>Sathwik Karnik、Joseph JR. Lee、Aryaman Gupta、Somil Bansal（2026）<br />
+<em>When Reasoning Helps Action: Monitoring and Steering Chain-of-Thought in Vision-Language-Action Policies</em><br />
+<a href="https://arxiv.org/pdf/2610.00601">论文 PDF</a> · <a href="https://s-karnik.github.io/trust-reasoning-project-page/">作者项目页与演示</a></p>
+<blockquote>
+<p><strong>核心结论</strong>　TRUST 能在推理生成过程中纠正部分错误。纠正后，自动驾驶模型更常按刹车意图减速，困难场景中的碰撞率也有所下降。机械臂模型对抓取状态的判断明显改善，任务成功率却没有显著变化。评估推理干预时，需要分别检查文字、动作和最终结果。</p>
+</blockquote>
+<h2 id="1">1. 研究问题｜推理能改对，动作会跟着变吗？</h2>
+<p>部分视觉—语言—动作模型（VLA）会在输出动作前生成一段中间文字，描述它看到了什么、如何判断当前状态、接下来打算做什么。这段可观察的文字称为<strong>思维链</strong>（Chain-of-Thought，CoT）。仅凭文字通顺合理，无法判断模型做决策时究竟有多依赖它。</p>
+<p>以论文图 2 的场景为例，前方道路向右弯曲，货车在相邻车道。原模型却认为货车挡住了本车道。经 TRUST 引导后，模型把注意力转向了根据右弯调整车速。这个例子引出了两个可以分别检验的问题。</p>
+<table>
+<thead>
+<tr>
+<th>研究问题</th>
+<th>在货车场景中怎样检验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可纠正性（Correctability）</td>
+<td>能否在推理尚未完成时发现错误倾向，引导模型正确判断货车所在车道？</td>
+</tr>
+<tr>
+<td>行动有效性（Actionability）</td>
+<td>车道判断纠正后，生成的驾驶轨迹是否也随之调整，且调整方向符合过弯所需的动作？</td>
+</tr>
+</tbody>
+</table>
+<p>用 <span class="arithmatex">\(o\)</span> 表示观测与任务信息，<span class="arithmatex">\(r\)</span> 表示完整推理，<span class="arithmatex">\(u\)</span> 表示动作序列，可将决策过程简写为</p>
+<div class="arithmatex">\[
+r\sim\pi_{\mathrm{reason}}(\cdot\mid o),\qquad
+u\sim\pi_{\mathrm{action}}(\cdot\mid o,r).
+\]</div>
+<p>动作生成模块也能利用观测 <span class="arithmatex">\(o\)</span>。即使改变 <span class="arithmatex">\(r\)</span> 后动作有所变化，也要检查变化是否符合文字表达的意图。例如，把“松开”改成“抓紧”后，应观察夹爪是否闭合，单看机械臂有没有移动还不够。</p>
+<h2 id="2-trust-token">2. 研究方法｜TRUST 如何引导下一个 token？</h2>
+<p>TRUST 全称为 <em>Token-level Reward for Utility-Steered Chain-of-Thought</em>。它保留原有 VLA 的参数，另外训练一个价值模型，在生成过程中决定何时干预、如何调整候选文本的概率。</p>
+<h3 id="21">2.1 离线学习价值函数</h3>
+<p>作者采集 VLA 生成的完整推理，用视觉语言模型结合场景判断其正确性，再用结果监督不同长度的推理前缀。令 <span class="arithmatex">\(r_{1:t}\)</span> 表示已经生成的前 <span class="arithmatex">\(t\)</span> 个文本单元（token），<span class="arithmatex">\(Y=1\)</span> 表示完整推理被评为正确，则价值模型的目标可写成</p>
+<div class="arithmatex">\[
+V_\theta(o,r_{1:t})\approx P(Y=1\mid o,r_{1:t}).
+\]</div>
+<p>这个值估计的是<strong>完整推理最终被判为正确的概率</strong>。它受评判模型和训练数据分布影响，不能直接解释为车辆避免碰撞的概率。</p>
+<h3 id="22">2.2 在线监控与选择性干预</h3>
+<p>每生成一个 token，TRUST 就评估当前前缀。若分数不低于阈值 <span class="arithmatex">\(\delta\)</span>，继续按原策略生成。若分数低于阈值，则启动价值引导采样（Value-Augmented Sampling，VAS）。作者用验证集校准阈值。</p>
+<h3 id="23">2.3 调整候选概率</h3>
+<p>取原策略概率最高的 <span class="arithmatex">\(K\)</span> 个候选。对候选 <span class="arithmatex">\(a_i\)</span>，先把它接到已有文本后面，计算扩展前缀的分数 <span class="arithmatex">\(V_i\)</span>。设原始概率为 <span class="arithmatex">\(p_i\)</span>，干预强度为 <span class="arithmatex">\(\beta\)</span>，论文式（2）在干预开启时可等价写为</p>
+<div class="arithmatex">\[
+g_i=\log\frac{V_i}{1-V_i},\qquad
+w_i=p_i\exp(\beta g_i),\qquad
+\tilde p_i=\frac{w_i}{\sum_{j=1}^{K} w_j}.
+\]</div>
+<p>论文对 <span class="arithmatex">\(g_i\)</span> 做了中心化。所有候选减去同一个常数，归一化时相应的公共因子会抵消。系统从新分布抽取下一个 token，再回到监控步骤。推理完成后，原有动作模块生成轨迹。论文驾驶实验使用 <span class="arithmatex">\(K=10\)</span>、<span class="arithmatex">\(\beta=15\)</span>。</p>
+<h2 id="3">3. 数值示例｜从车道判断到驾驶轨迹</h2>
+<blockquote>
+<p><strong>数据边界</strong>　货车与右弯的场景取自论文图 2。以下前缀、概率、分数、阈值和运动参数均为教学假设。为方便手算，将三个短语当作三个候选，实际模型逐 token 采样。</p>
+</blockquote>
+<h3 id="31">3.1 能从公式算出的部分</h3>
+<p>假设模型已经生成 “The van is in the …”，当前前缀得分为 <span class="arithmatex">\(0.35\)</span>，低于示例阈值 <span class="arithmatex">\(\delta=0.60\)</span>，因此触发干预。先取 <span class="arithmatex">\(\beta=1\)</span>，此时 <span class="arithmatex">\(w_i=p_iV_i/(1-V_i)\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th>候选</th>
+<th style="text-align: right;">原始概率 <span class="arithmatex">\(p_i\)</span></th>
+<th style="text-align: right;">扩展前缀得分 <span class="arithmatex">\(V_i\)</span></th>
+<th style="text-align: right;">未归一化权重 <span class="arithmatex">\(w_i\)</span></th>
+<th style="text-align: right;">新概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本车道（ego lane）</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.07778</td>
+<td style="text-align: right;">1.61%</td>
+</tr>
+<tr>
+<td>相邻车道（adjacent lane）</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">4.75000</td>
+<td style="text-align: right;"><strong>98.13%</strong></td>
+</tr>
+<tr>
+<td>路口（intersection）</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.01250</td>
+<td style="text-align: right;">0.26%</td>
+</tr>
+</tbody>
+</table>
+<p>以“相邻车道”为例，先求权重，再除以全部权重之和。</p>
+<div class="arithmatex">\[
+w_2=0.25\times\frac{0.95}{0.05}=4.75
+\]</div>
+<div class="arithmatex">\[
+\tilde p_2=\frac{4.75}{0.07778+4.75+0.01250}
+\approx 98.13\%.
+\]</div>
+<p>保持这三个候选及评分不变，若将 <span class="arithmatex">\(\beta\)</span> 提高到论文驾驶实验的 15，“相邻车道”的概率会更接近 100%。这里的 <strong>98.13% 只表示本次选中该候选的概率</strong>。它既不能代表整段推理的正确率，也不能代表安全过弯的概率。</p>
+<h3 id="32">3.2 需要另作假设的部分</h3>
+<p>假设初速 <span class="arithmatex">\(v_0=15\)</span> m/s（54 km/h）。为单独观察纵向差异，假定误判货车挡路时轨迹对应的恒定加速度为 <span class="arithmatex">\(-4\)</span> m/s²，正确识别相邻车道后为 <span class="arithmatex">\(-1\)</span> m/s²。忽略横向运动，用匀加速公式计算</p>
+<div class="arithmatex">\[
+v(t)=v_0+at,\qquad s(t)=v_0t+\tfrac12at^2.
+\]</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">时间（s）</th>
+<th style="text-align: right;">误判时速度（m/s）</th>
+<th style="text-align: right;">纠正后速度（m/s）</th>
+<th style="text-align: right;">误判时行程（m）</th>
+<th style="text-align: right;">纠正后行程（m）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">14.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">40.5</td>
+</tr>
+</tbody>
+</table>
+<p>3 秒后，两条假想轨迹的速度相差 9 m/s，行程相差 13.5 m。<strong>这两个差值源自假设的加速度，无法从 98.13% 推导出来。</strong> 也无法仅凭行程更长判断过弯更安全。要知道真实模型怎样响应，必须测量它生成的动作。</p>
+<h2 id="4">4. 论文怎样检验行动有效性？</h2>
+<p>作者在闭环仿真中做了意图与动作的一致性分析、推理替换实验和任务结果比较。以下为论文报告的数据，与上节手算示例分开。</p>
+<h3 id="41">4.1 自动驾驶｜说要刹车后，车速有没有下降？</h3>
+<p>作者在 AlpaSim 中评估 Alpamayo 1.5，从推理中识别刹车意图，再通过后续车辆位姿估算速度变化。评估包含 888 个片段，其中 300 个困难片段根据原策略的最大轨迹偏差超过 30 m 筛选。各项指标的统计范围见下表（论文图 3、表 II）。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">原策略</th>
+<th style="text-align: right;">TRUST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推理正确率（独立评估）</td>
+<td style="text-align: right;">75.9%</td>
+<td style="text-align: right;">90.0%</td>
+</tr>
+<tr>
+<td>刹车意图出现次数（困难子集）</td>
+<td style="text-align: right;">2,701</td>
+<td style="text-align: right;">6,066</td>
+</tr>
+<tr>
+<td>相对参考轨迹的平均速度超出量（困难子集）</td>
+<td style="text-align: right;">2.57 m/s</td>
+<td style="text-align: right;">2.27 m/s</td>
+</tr>
+<tr>
+<td>碰撞率（困难子集）</td>
+<td style="text-align: right;">15.33%</td>
+<td style="text-align: right;">10.67%</td>
+</tr>
+<tr>
+<td>最大轨迹偏差（困难子集）</td>
+<td style="text-align: right;">67.33 m</td>
+<td style="text-align: right;">59.56 m</td>
+</tr>
+</tbody>
+</table>
+<p>作者还观察到，刹车意图出现后的累计减速幅度增大。困难子集的碰撞率下降 <strong>4.66 个百分点</strong>，相对降幅约为 <strong>30.4%</strong>。这些结果支持该模型在所测场景中会按纠正后的意图调整动作。由于刹车意图出现次数也发生了变化，累计量无法说明每次刹车都更强。</p>
+<h3 id="42">4.2 机械臂｜推理更准确后，夹爪有没有照做？</h3>
+<p>作者在 LIBERO-Plus 中检查 DeepThinkVLA 表达抓取或释放意图后的夹爪变化。以 2 mm 为运动阈值，抓取对应闭合，释放对应张开。下表前两行衡量文字判断，中间三行衡量动作，最后一行衡量整个任务。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">原策略</th>
+<th style="text-align: right;">TRUST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抓取状态判断正确率</td>
+<td style="text-align: right;">69.3%</td>
+<td style="text-align: right;">90.2%</td>
+</tr>
+<tr>
+<td>动作选择描述正确率</td>
+<td style="text-align: right;">68.8%</td>
+<td style="text-align: right;">85.9%</td>
+</tr>
+<tr>
+<td>夹爪动作与意图一致</td>
+<td style="text-align: right;">9.0%</td>
+<td style="text-align: right;">14.0%</td>
+</tr>
+<tr>
+<td>夹爪动作与意图相反</td>
+<td style="text-align: right;">14.9%</td>
+<td style="text-align: right;">10.4%</td>
+</tr>
+<tr>
+<td>夹爪变化未超过阈值</td>
+<td style="text-align: right;">76.1%</td>
+<td style="text-align: right;">75.6%</td>
+</tr>
+<tr>
+<td>1,509 次闭环任务的成功率</td>
+<td style="text-align: right;">78.86%</td>
+<td style="text-align: right;">78.26%</td>
+</tr>
+</tbody>
+</table>
+<p>尽管文字判断改善，夹爪动作符合意图的比例只提高了 5 个百分点，约四分之三的片段仍未出现超过阈值的运动。总体任务成功率的变化没有统计显著性。</p>
+<h3 id="43">4.3 配对干预｜改变文字内容，动作为什么会变？</h3>
+<p>在另一组 100 个配对任务中，作者主动替换推理文本，比较原始推理、正确推理、语义反转、乱码及移除推理等条件。表 IV 中部分结果如下。</p>
+<table>
+<thead>
+<tr>
+<th>推理条件</th>
+<th style="text-align: right;">原始推理</th>
+<th style="text-align: right;">正确推理</th>
+<th style="text-align: right;">乱码</th>
+<th style="text-align: right;">移除推理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务成功率</td>
+<td style="text-align: right;">86%</td>
+<td style="text-align: right;">89%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">91%</td>
+</tr>
+</tbody>
+</table>
+<p>各条件与原始推理的配对差异均未达到统计显著水平，不能由此断言删除推理更好。替换文本后，18.6%～26.7% 的受测动作片段出现夹爪指令差异，但机械臂向目标靠近程度的变化至多为 1.3 mm，且不显著。</p>
+<p><strong>这个对照实验区分了两件事。</strong> 改动文字可能影响动作输出。要说明模型遵循文字语义，还需要看到动作沿指定方向稳定变化。论文提供了仿真中的干预证据，尚未给出这种传递关系的数学保证，也未在实车或实体机械臂上验证。</p>
+<h2 id="5-hamiltonjacobi">5. 与 Hamilton–Jacobi 可达性分析的关系</h2>
+<p>TRUST 与基于 Hamilton–Jacobi 可达性分析（HJR）的安全控制器，都可以在运行时用价值函数判断何时需要干预。二者所回答的问题不同。</p>
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>TRUST</th>
+<th>典型鲁棒 HJ 避险问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关注对象</td>
+<td>观测和未完成的推理</td>
+<td>动力学状态、控制与有界扰动</td>
+</tr>
+<tr>
+<td>价值含义</td>
+<td>最终推理被评为正确的概率</td>
+<td>最坏扰动下可维持的安全裕度</td>
+</tr>
+<tr>
+<td>求解方式</td>
+<td>离线监督学习与在线采样</td>
+<td>由动力学和目标集求解 HJI 方程或变分不等式</td>
+</tr>
+<tr>
+<td>干预依据</td>
+<td>验证集校准的分数阈值</td>
+<td>可达集边界或安全控制约束</td>
+</tr>
+<tr>
+<td>证据与保证</td>
+<td>给定实验条件下的性能</td>
+<td>取决于动力学、扰动、求解精度等假设的形式化结论</td>
+</tr>
+</tbody>
+</table>
+<p>TRUST 没有计算反向可达管（BRT）。同一团队的 <strong>BRT-Align</strong> 则明确把语言生成视为潜在空间中的动力系统，利用反向可达性评估最坏情况下的生成轨迹。两项工作可对照阅读。</p>
+<h3 id="_1">讨论延伸｜能否检验从推理到动作的安全传递？</h3>
+<p>以下是讨论中提出的研究设想，论文未证明这一条件。设 <span class="arithmatex">\(\mathcal R_{\mathrm{correct}}(o)\)</span> 为与当前观测一致且被判断为正确的推理集合。对确定性动作模块，其对应的控制输出集合为</p>
+<div class="arithmatex">\[
+\mathcal U_R(o)=
+\{\pi_{\mathrm{action}}(o,r)\mid r\in\mathcal R_{\mathrm{correct}}(o)\}.
+\]</div>
+<p>如果能在同一控制时间尺度上，利用可达性分析得到物理状态 <span class="arithmatex">\(x\)</span> 下的安全控制集合 <span class="arithmatex">\(\mathcal U_{\mathrm{safe}}(x)\)</span>，就可以研究下列包含关系</p>
+<div class="arithmatex">\[
+\mathcal U_R(o)\subseteq \mathcal U_{\mathrm{safe}}(x).
+\]</div>
+<p>这项条件检查的是所有相关输出是否满足安全约束。它本身不能证明动作忠实执行了语言意图，因为多个不同动作都可能安全。要进一步推导闭环安全性，还需处理观测不确定性、随机动作输出、模型误差和约束在后续时刻能否持续满足等问题。</p>
+<h2 id="6">6. 原文与延伸阅读</h2>
+<ol>
+<li>Karnik 等，<a href="https://arxiv.org/pdf/2610.00601">When Reasoning Helps Action</a>。式（2）给出采样方法，图 2 展示车道误判，图 3 分析刹车行为，表 II–IV 报告闭环结果与推理替换实验。</li>
+<li><a href="https://s-karnik.github.io/trust-reasoning-project-page/">作者项目页</a>。可对照观看修正推理后，汽车与机械臂的不同反应。</li>
+<li>Bansal 等，<a href="https://arxiv.org/abs/1709.07523">Hamilton-Jacobi Reachability: A Brief Overview and Recent Advances</a>。了解反向可达集、动力学和最坏情况分析。</li>
+<li>Karnik 与 Bansal，<a href="https://arxiv.org/abs/2509.21528">Preemptive Detection and Steering of LLM Misalignment via Latent Reachability</a>。了解 BRT-Align 如何将可达性分析用于语言生成。</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Xinlei Zhang
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../mkdocs/javascripts/katex.js"></script>
+      
+        <script src="../../../mkdocs/javascripts/lang-switch.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

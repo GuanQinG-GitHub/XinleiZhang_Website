@@ -1,0 +1,2279 @@
+<!-- Elements added to "main.html" will be displayed on all pages -->
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Xinlei's Personal Website">
+      
+      
+        <meta name="author" content="Xinlei">
+      
+      
+        <link rel="canonical" href="https://guanqing-github.github.io/personal-wbsite/Course_Notes/Paper_Reading/2026WMPSF/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../2026Karnik/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>WMPSF: World Model Predictive Safety Filtering (Bland et al., 2026) - Xinlei's Page</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../mkdocs/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    <!-- main.html | Added "navigation.instant" support -->
+    <link rel="canonical" href=".">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#world-model-predictive-safety-filtering" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Xinlei&#39;s Page" class="md-header__button md-logo" aria-label="Xinlei's Page" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Xinlei's Page
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              WMPSF: World Model Predictive Safety Filtering (Bland et al., 2026)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="切换至夜间模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至夜间模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="切换至日间模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至日间模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../Research/HJ_Reachability/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Random Notes
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Xinlei&#39;s Page" class="md-nav__button md-logo" aria-label="Xinlei's Page" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Xinlei's Page
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Random Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Random Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Research/HJ_Reachability/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HJ Reachability
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HJ Reachability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/HJ_Reachability/Problem_Definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem Definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Research/HJ_Reachability/Computation_Methods/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computation Methods
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Computation Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/HJ_Reachability/Computation_Methods/DeepReach/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepReach
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/HJ_Reachability/Computation_Methods/Minimax_Actor_Critic_RL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minimax Actor–Critic RL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Research/Hopf_Lax_Formula/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hopf–Lax Formula
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper Reading
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paper Reading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WMPSF (Bland et al., 2026)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WMPSF (Bland et al., 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+        
+      
+    
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-timing-of-intervention-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the timing of intervention matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-wmpsf-makes-a-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How WMPSF makes a decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How WMPSF makes a decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connection-to-hamiltonjacobi-reachability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection to Hamilton–Jacobi reachability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-evidence-supports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the evidence supports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the evidence supports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assessment-of-novelty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assessment of novelty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interactive-demo-watching-the-filter-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive demo | Watching the filter decide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interactive demo | Watching the filter decide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-on-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is on screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-it-with-the-equations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading it with the equations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-look-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to look for
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extra-numbers-on-the-project-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extra numbers on the project page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么干预的时机很重要
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wmpsf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WMPSF 如何做决策
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WMPSF 如何做决策">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数值示例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hamiltonjacobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与 Hamilton–Jacobi 可达性分析的关系
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        实验证据支持什么
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="实验证据支持什么">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新颖性评估
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        交互演示｜看滤波器如何做决定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="交互演示｜看滤波器如何做决定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        画面里有什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对照公式来读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        值得关注的地方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        项目主页上的额外数据
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026Karnik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TRUST (Karnik et al., 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2019DeepSDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepSDF (Park et al., 2019)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Others/how_to_use_matlab_GPU_toolbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matlab GPU Toolbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+        
+      
+    
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-timing-of-intervention-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the timing of intervention matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-wmpsf-makes-a-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How WMPSF makes a decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How WMPSF makes a decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connection-to-hamiltonjacobi-reachability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection to Hamilton–Jacobi reachability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-evidence-supports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the evidence supports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the evidence supports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assessment-of-novelty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assessment of novelty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interactive-demo-watching-the-filter-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive demo | Watching the filter decide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interactive demo | Watching the filter decide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-on-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is on screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-it-with-the-equations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading it with the equations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-look-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to look for
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extra-numbers-on-the-project-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extra numbers on the project page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么干预的时机很重要
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wmpsf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WMPSF 如何做决策
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WMPSF 如何做决策">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数值示例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hamiltonjacobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与 Hamilton–Jacobi 可达性分析的关系
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        实验证据支持什么
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="实验证据支持什么">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新颖性评估
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        交互演示｜看滤波器如何做决定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="交互演示｜看滤波器如何做决定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        画面里有什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对照公式来读
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        值得关注的地方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        项目主页上的额外数据
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- Content lives in PaperReadingNotes/2026WMPSF/ (en original + zh translation, plus a guide to the project-page demo); the PDF is not committed. -->
+
+<div class="lang-block" data-lang="en">
+<h1 id="world-model-predictive-safety-filtering">World Model Predictive Safety Filtering</h1>
+<p>Madison Bland, Albert Lin, Joseph Bruno, Somil Bansal, and Jaime Fernández Fisac · <a href="https://arxiv.org/pdf/2612.06735v1">arXiv:2612.06735v1</a> · 4 December 2026</p>
+<p><strong>If a robot executes the next proposed motion, will it still have a way to avoid failure?</strong> World Model Predictive Safety Filtering (WMPSF) answers this question by simulating the motion followed by several possible recovery maneuvers. A learned world model predicts what happens along each path.</p>
+<h2 id="why-the-timing-of-intervention-matters">Why the timing of intervention matters</h2>
+<p>A robot arm must carry an empty bottle to a bin past two other bottles. Knocking over the empty one is allowed. The arm may even push the full one aside, provided it stays upright. The trial fails if the full bottle falls.</p>
+<p>A contact detector would reject some harmless motions. A detector that waits for the bottle to fall would intervene too late. The filter needs to distinguish <strong>a bottle that is still upright</strong> from <strong>a bottle the robot can still keep upright</strong>.</p>
+<p>The robot has observations, a history of actions, and a task policy that proposes a short sequence of commands, called an <em>action chunk</em>. It lacks direct access to the full physical state and the exact dynamics of contact. Classical model predictive safety filters rely on an accurate simulator. A learned safety critic can score a proposal quickly, but its scalar output makes it difficult to inspect the predicted failure or try a different recovery maneuver.</p>
+<h2 id="how-wmpsf-makes-a-decision">How WMPSF makes a decision</h2>
+<p><strong>Offline training.</strong> The authors train a world model on recorded observations and actions. An encoder converts images into compact representations called latent states. A dynamics model predicts the next latent state from recent states and actions. A separate evaluator assigns a safety margin <span class="arithmatex">\(\ell\)</span> to each predicted step. Negative values indicate predicted failure. For the arm, the evaluator learns to recognize a fallen full bottle. A decoder can render predicted frames for inspection after a decision.</p>
+<p><strong>Online filtering.</strong> At each decision, the filter uses a library <span class="arithmatex">\(B\)</span> of fallback strategies. The arm’s two hand-designed fallbacks move the gripper 10 cm left or right, then hold its pose.</p>
+<ol>
+<li><strong>Try the proposed motion.</strong> For each fallback <span class="arithmatex">\(\beta\)</span>, predict what happens if the robot first executes the proposed chunk and then follows <span class="arithmatex">\(\beta\)</span>. Call this plan <span class="arithmatex">\(p_{a,\beta}\)</span>.</li>
+<li><strong>Score the weakest point.</strong> A plan receives the lowest safety margin along its predicted trajectory. The proposal receives the highest score among its possible continuations.</li>
+<li><strong>Compare immediate recovery.</strong> If the proposal scores below the threshold, evaluate each fallback starting now. Intervene only if the best immediate fallback scores strictly higher. Otherwise keep the proposal, even if every plan scores below threshold.</li>
+</ol>
+<p>In simplified notation, <a href="https://arxiv.org/pdf/2612.06735#page=4">equations 4–6</a> use these scores, where <span class="arithmatex">\(j\)</span> indexes predicted steps and <span class="arithmatex">\(p_\beta\)</span> starts the fallback immediately.</p>
+<div class="arithmatex">\[
+J(p)=\min_{1\le j\le |p|}\ell_j^p,\qquad
+J_{\mathrm{nom}}=\max_{\beta\in B}J(p_{a,\beta}),\qquad
+J_{\mathrm{now}}=\max_{\beta\in B}J(p_\beta).
+\]</div>
+<p>The experiments use a threshold of zero. After accepting a proposal, the robot executes only that chunk and reassesses. After intervening, it completes the selected fallback before resuming the task.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>The scores below are illustrative and have no physical units.</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Predicted margins over time</th>
+<th style="text-align: right;">Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proposed motion, then left</td>
+<td>3, 1, −2</td>
+<td style="text-align: right;">−2</td>
+</tr>
+<tr>
+<td>Proposed motion, then right</td>
+<td>3, 2, 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The proposal scores <span class="arithmatex">\(\max(-2,1)=1\)</span>. The filter lets the arm proceed. Moving right remains an option at the next decision.</p>
+<p>Suppose the last margin on the right instead drops to −1. The proposal now scores <span class="arithmatex">\(\max(-2,-1)=-1\)</span>. If moving left immediately scores 2, the filter intervenes. <strong>The same leftward move can work now and fail one chunk later.</strong></p>
+<h2 id="connection-to-hamiltonjacobi-reachability">Connection to Hamilton–Jacobi reachability</h2>
+<p>In a deterministic avoidance problem without disturbances, Hamilton–Jacobi (HJ) reachability asks how large a minimum safety margin a controller can maintain over time. A simplified infinite-horizon objective is</p>
+<div class="arithmatex">\[
+V(x)=\sup_{\pi}\inf_{t\ge0}\ell(x_t^\pi).
+\]</div>
+<p>Here <span class="arithmatex">\(x_t^\pi\)</span> is the state reached from <span class="arithmatex">\(x\)</span> under policy <span class="arithmatex">\(\pi\)</span>. Both formulations seek the best achievable worst moment. HJ optimizes over admissible policies. WMPSF fixes the proposed first chunk and tests a finite set of continuations over a finite horizon. <strong>Failure to find a safe continuation in that set does not establish that failure is inevitable.</strong></p>
+<p>The paper’s long-term safety argument relies on an initially feasible fallback, exact predictions and margins, and a terminal set where a fallback can keep the system safe indefinitely. After an accepted chunk, the remainder of the previously checked plan is still available. This reasoning explains why short predictions can suffice under those assumptions. Model errors break the argument on hardware.</p>
+<h2 id="what-the-evidence-supports">What the evidence supports</h2>
+<p>The authors tested 1,000 simulated driving scenarios and 27 physical layouts, once per method per layout. The <a href="https://arxiv.org/pdf/2612.06735#page=7">closed-loop results in Tables 1 and 3</a> report the following outcomes. Trials can also time out.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Simulated collisions</th>
+<th style="text-align: right;">Arm failures</th>
+<th style="text-align: right;">Arm successes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfiltered task policy</td>
+<td style="text-align: right;">85.6%</td>
+<td style="text-align: right;">51.9%</td>
+<td style="text-align: right;">40.7%</td>
+</tr>
+<tr>
+<td>Value critic with learned fallback</td>
+<td style="text-align: right;">41.9%</td>
+<td style="text-align: right;">55.6%</td>
+<td style="text-align: right;">44.4%</td>
+</tr>
+<tr>
+<td>WMPSF-H with hand-designed fallbacks</td>
+<td style="text-align: right;">36.3%</td>
+<td style="text-align: right;">25.9%</td>
+<td style="text-align: right;">66.7%</td>
+</tr>
+<tr>
+<td>WMPSF-L with an added learned fallback</td>
+<td style="text-align: right;">37.5%</td>
+<td style="text-align: right;">44.4%</td>
+<td style="text-align: right;">48.1%</td>
+</tr>
+<tr>
+<td>MPSF with true simulator dynamics</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>The most revealing result is that <strong>adding a fallback hurt performance</strong>. Adding an option can only raise or preserve the maximum predicted score. In <a href="https://arxiv.org/pdf/2612.06735#page=9">Figure 4</a>, the full bottle disappears from the model’s imagined recovery. The filter accepts the motion, and the real bottle falls. This example shows how a prediction error can make a risky proposal look recoverable.</p>
+<h3 id="assessment-of-novelty">Assessment of novelty</h3>
+<p><a href="https://arxiv.org/abs/1905.10691">Model predictive shielding</a> and <a href="https://arxiv.org/abs/2304.11104">safety checks on learned latent trajectories</a> predate this paper. Its clearest contribution is combining online comparison of multiple fallbacks with visual predictions that help diagnose decisions on a physical robot.</p>
+<p>The results favor WMPSF-H in these tasks. They leave open how much of the gain comes from trajectory prediction itself. The Value baseline uses a different fallback and the same zero threshold despite evidence of poor calibration. It also takes 0.04 seconds per arm decision versus 0.37 seconds for WMPSF-H. A stronger comparison would hold the fallback and world model fixed, calibrate each monitor on held-out data, and compare failure rates at matched intervention rates. That would test the specific advantage over a <a href="https://arxiv.org/pdf/2502.00935#page=3">learned HJ-style value function</a>.</p>
+<h2 id="interactive-demo-watching-the-filter-decide">Interactive demo | Watching the filter decide</h2>
+<p>The <a href="https://iaseai-2027-psf.github.io/">project page</a> has two interactive replays that show WMPSF's decision rule at every step: <strong>Simulation → Trials</strong> (<a href="https://iaseai-2027-psf.github.io/#sim-trials">#sim-trials</a>) with a car, and <strong>Hardware → Trials</strong> (<a href="https://iaseai-2027-psf.github.io/#trials">#trials</a>) with the Franka arm. The page is the anonymized review-period site; the arXiv abstract links to it. The demo calls the methods <strong>Rollout-H</strong> and <strong>Rollout-L</strong>; these are WMPSF-H and WMPSF-L in the paper.</p>
+<blockquote>
+<p><strong>Why it helps</strong>　The equations above say <em>what</em> is compared. The demo shows the compared plans themselves: for each decision you see the imagined futures, the weakest moment of each, and the verdict that followed.</p>
+</blockquote>
+<h3 id="what-is-on-screen">What is on screen</h3>
+<p>Each widget replays <strong>one start condition under four approaches</strong>: Rollout-H, Rollout-L, Value (the learned critic <span class="arithmatex">\(Q\)</span> with its learned fallback), and Unfiltered. Every decision the filter made is kept.</p>
+<ul>
+<li><strong>Left pane: what really happened.</strong> In simulation, a top-down view of the car driving to the green goal among red obstacles, with the driven path in grey. On hardware, the three camera views tiled as the models see them: top, wrist, and side.</li>
+<li><strong>Right pane: what the filter imagined</strong> at the current decision, decoded into video.<ul>
+<li><strong>Row 1 (step 1)</strong> plays the proposed chunk followed by each fallback, i.e. the plans <span class="arithmatex">\(p_{a,\beta}\)</span>.</li>
+<li><strong>Row 2 (step 2)</strong> plays each fallback started immediately, i.e. <span class="arithmatex">\(p_\beta\)</span>. The filter needs it only when it rejects the proposal, so otherwise it stays paused and dimmed.</li>
+<li>Each plan has a margin trace with its <strong>minimum <span class="arithmatex">\(J\)</span> circled</strong>. A grey line marks where the proposed chunk ends and the fallback begins.</li>
+</ul>
+</li>
+<li><strong>Timeline bar.</strong> Blue = step 1, lavender = step 2, grey = an executed proposed chunk, purple = an executed fallback. Markers show every decision and are coloured by verdict: <em>accepted</em>, <em>intervened</em>, and on hardware also <em>rejected with no safer fallback</em>. A simulated collision runs five extra ticks (1 s), shaded red, to show what happens next.</li>
+<li><strong>Controls.</strong> Play/pause, drag to scrub, playback speed, loop, previous/next decision (arrow keys work too), click a marker to jump to it, and pick a plan in the list to play that imagination instead.</li>
+</ul>
+<p>The safety margin differs between the two settings. In simulation, <span class="arithmatex">\(\ell\)</span> is the predicted <strong>signed time to collision</strong>, measured in 0.2 s ticks and capped at 15 (a 3 s horizon). On hardware, a learned failure classifier scores each imagined step; the proposed chunk is 16 steps and each fallback adds 32.</p>
+<h3 id="reading-it-with-the-equations">Reading it with the equations</h3>
+<table>
+<thead>
+<tr>
+<th>On screen</th>
+<th>In the method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A circled minimum on one trace</td>
+<td><span class="arithmatex">\(J(p)=\min_j \ell_j^p\)</span> for that plan</td>
+</tr>
+<tr>
+<td>Best circled value in row 1</td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}=\max_{\beta}J(p_{a,\beta})\)</span></td>
+</tr>
+<tr>
+<td>Best circled value in row 2</td>
+<td><span class="arithmatex">\(J_{\mathrm{now}}=\max_{\beta}J(p_\beta)\)</span></td>
+</tr>
+<tr>
+<td><em>Accepted</em> marker, then a grey segment</td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}\ge 0\)</span>: execute the chunk, then decide again</td>
+</tr>
+<tr>
+<td><em>Intervened</em> marker, then a purple segment</td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}&lt;0\)</span> and the best immediate fallback scores higher: run that fallback to completion</td>
+</tr>
+<tr>
+<td><em>Rejected with no safer fallback</em></td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}&lt;0\)</span>, but no immediate fallback beats it, so the proposal is kept</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the third case in "How WMPSF makes a decision": the filter keeps the proposal even when every plan is below the threshold, because stopping now would not be safer.</p>
+<h3 id="what-to-look-for">What to look for</h3>
+<ol>
+<li><strong>Why an intervention happened.</strong> Jump to an <em>intervened</em> marker. Compare row 1 with row 2. Usually every "proposal, then fallback" trace dips below zero within the horizon, while some fallback started now stays above it. This is the "the same move can work now and fail one chunk later" effect from the worked example.</li>
+<li><strong>Model error, made visible (simulation).</strong> The dashed lines on the simulator show where each plan's actions would <strong>really</strong> take the car, coloured by the plan's <strong>imagined</strong> score. The paths drawn over the imagined clips are the world model's own predictions. When the two disagree, the score is being computed on the wrong future. This is exactly what the safety argument assumes away.</li>
+<li><strong>A hallucinated recovery (hardware).</strong> The paper's Figure 4 shows the full bottle disappearing from an imagined recovery, so a risky chunk looks recoverable. When scrubbing through Rollout-L, check whether objects vanish or teleport in the decoded clips of the plan that was trusted.</li>
+<li><strong>What a value critic hides.</strong> For Value, the right pane has only the critic's scalar <span class="arithmatex">\(Q\)</span> per decision. There is no imagined future to inspect, which is the paper's main argument for rollouts.</li>
+</ol>
+<p>The page states this caveat directly: <strong>"Imagined plans are rendered by a decoder that no decision uses."</strong> Decisions are made on latent predictions and the margin head, so the videos explain a decision but do not cause it. A decoding artifact is not necessarily a prediction error, and a clean video does not guarantee a correct latent rollout.</p>
+<h3 id="extra-numbers-on-the-project-page">Extra numbers on the project page</h3>
+<p>The page also reports offline monitor quality, which the closed-loop tables above do not show.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Rollout-H</th>
+<th style="text-align: right;">Rollout-L</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulation: AUROC, unsafe vs. safe decisions</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;">0.873</td>
+</tr>
+<tr>
+<td>Simulation: F1 at threshold 0</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">87.4%</td>
+<td style="text-align: right;">71.6%</td>
+</tr>
+<tr>
+<td>Hardware: last decision before a fall detected</td>
+<td style="text-align: right;">52.1%</td>
+<td style="text-align: right;">37.5%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>Hardware: mean warning lead time</td>
+<td style="text-align: right;">0.60 s</td>
+<td style="text-align: right;">0.22 s</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Filter compute per decision (sim / hardware)</td>
+<td style="text-align: right;">0.07 s / 0.37 s</td>
+<td style="text-align: right;">0.10 s / 0.59 s</td>
+<td style="text-align: right;">0.00 s / 0.04 s</td>
+</tr>
+</tbody>
+</table>
+<p>These numbers support the point in "Assessment of novelty": the rollout monitors separate safe from unsafe decisions better than the Value critic. The Value baseline still uses an uncalibrated threshold of zero, though, so a matched-calibration comparison remains open.</p>
+</div>
+<div class="lang-block" data-lang="zh">
+<h1 id="world-model-predictive-safety-filtering_1">世界模型预测安全滤波（World Model Predictive Safety Filtering）</h1>
+<p>Madison Bland、Albert Lin、Joseph Bruno、Somil Bansal、Jaime Fernández Fisac · <a href="https://arxiv.org/pdf/2612.06735v1">arXiv:2612.06735v1</a> · 2026 年 12 月 4 日</p>
+<p><strong>如果机器人执行接下来提出的动作，它是否仍有办法避免失败？</strong> 世界模型预测安全滤波（WMPSF）的做法是：先模拟该动作，再接上若干可能的恢复动作，由学习得到的世界模型预测每条路径上会发生什么。</p>
+<h2 id="_1">为什么干预的时机很重要</h2>
+<p>机械臂要把一个空瓶带过另外两个瓶子，放进回收箱。碰倒空瓶是允许的；机械臂甚至可以把满瓶推开，只要它不倒。满瓶倒下，试验即告失败。</p>
+<p>接触检测器会拒绝一些无害的动作；等瓶子倒下才报警的检测器又干预得太晚。滤波器需要区分<strong>仍然立着的瓶子</strong>和<strong>机器人仍有办法让它保持立着的瓶子</strong>。</p>
+<p>机器人拥有观测、历史动作，以及一个任务策略。该策略每次提出一小段指令序列，称为<em>动作块</em>（action chunk）。机器人无法直接获得完整的物理状态，也不知道接触的精确动力学。经典的模型预测安全滤波依赖精确的仿真器。学习得到的安全评判器（critic）能快速给提案打分，但它只输出一个标量，难以检查预测的失败是什么，也难以换一种恢复动作重新尝试。</p>
+<h2 id="wmpsf">WMPSF 如何做决策</h2>
+<p><strong>离线训练。</strong> 作者用记录下来的观测与动作训练世界模型。编码器把图像压缩为紧凑的表示，称为潜在状态。动力学模型根据最近的状态和动作预测下一个潜在状态。另有一个评估器为每个预测步给出安全裕度 <span class="arithmatex">\(\ell\)</span>，负值表示预测会失败。对机械臂而言，评估器学会识别满瓶倒下。解码器可以把预测帧渲染出来，供决策后检查。</p>
+<p><strong>在线滤波。</strong> 每次决策时，滤波器使用一个后备策略（fallback）库 <span class="arithmatex">\(B\)</span>。机械臂的两个人工设计后备策略是：把夹爪向左或向右移动 10 cm，然后保持位姿。</p>
+<ol>
+<li><strong>试执行提案动作。</strong> 对每个后备策略 <span class="arithmatex">\(\beta\)</span>，预测机器人先执行提出的动作块、再执行 <span class="arithmatex">\(\beta\)</span> 会发生什么。记该计划为 <span class="arithmatex">\(p_{a,\beta}\)</span>。</li>
+<li><strong>按最薄弱处打分。</strong> 一个计划的得分是其预测轨迹上最低的安全裕度。提案的得分取其所有可能后续中的最高分。</li>
+<li><strong>与立即恢复比较。</strong> 若提案得分低于阈值，则评估每个从此刻立即开始的后备策略。只有当最好的立即后备策略得分严格更高时才干预；否则保留提案，即使所有计划都低于阈值。</li>
+</ol>
+<p>用简化记号，<a href="https://arxiv.org/pdf/2612.06735#page=4">式 4–6</a> 使用如下得分，其中 <span class="arithmatex">\(j\)</span> 为预测步的序号，<span class="arithmatex">\(p_\beta\)</span> 表示立即开始执行后备策略。</p>
+<div class="arithmatex">\[
+J(p)=\min_{1\le j\le |p|}\ell_j^p,\qquad
+J_{\mathrm{nom}}=\max_{\beta\in B}J(p_{a,\beta}),\qquad
+J_{\mathrm{now}}=\max_{\beta\in B}J(p_\beta).
+\]</div>
+<p>实验中阈值取零。接受提案后，机器人只执行这一个动作块，然后重新评估。干预后，它会执行完所选的后备策略，再恢复任务。</p>
+<h3 id="_2">数值示例</h3>
+<p>下面的得分仅为示意，没有物理单位。</p>
+<table>
+<thead>
+<tr>
+<th>计划</th>
+<th>各时刻的预测裕度</th>
+<th style="text-align: right;">最小值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行提案，然后向左</td>
+<td>3, 1, −2</td>
+<td style="text-align: right;">−2</td>
+</tr>
+<tr>
+<td>执行提案，然后向右</td>
+<td>3, 2, 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>提案得分为 <span class="arithmatex">\(\max(-2,1)=1\)</span>，滤波器允许机械臂继续。下一次决策时，向右仍是可选项。</p>
+<p>假设向右那条计划的最后一个裕度降为 −1，提案得分变为 <span class="arithmatex">\(\max(-2,-1)=-1\)</span>。如果立即向左移动得分为 2，滤波器就会干预。<strong>同样的向左动作，现在执行可行，晚一个动作块再执行就会失败。</strong></p>
+<h2 id="hamiltonjacobi">与 Hamilton–Jacobi 可达性分析的关系</h2>
+<p>在无扰动的确定性避险问题中，Hamilton–Jacobi（HJ）可达性分析关心的是：控制器能在整个时间上维持多大的最小安全裕度。简化的无限时域目标为</p>
+<div class="arithmatex">\[
+V(x)=\sup_{\pi}\inf_{t\ge0}\ell(x_t^\pi).
+\]</div>
+<p>其中 <span class="arithmatex">\(x_t^\pi\)</span> 是从 <span class="arithmatex">\(x\)</span> 出发、在策略 <span class="arithmatex">\(\pi\)</span> 下到达的状态。两种表述都在寻找"最坏时刻"所能达到的最好结果。HJ 在所有容许策略上优化；WMPSF 固定提出的第一个动作块，并在有限时域内检验有限个后续动作。<strong>在这个集合中找不到安全的后续，并不能说明失败已不可避免。</strong></p>
+<p>论文的长期安全论证依赖三个条件：初始时存在可行的后备策略，预测与裕度精确，以及存在一个终端集合，在其中某个后备策略能使系统无限期保持安全。接受一个动作块后，先前检验过的计划的剩余部分依然可用。这一推理解释了在这些假设下为何短时域预测就已足够。在实物上，模型误差会使这个论证失效。</p>
+<h2 id="_3">实验证据支持什么</h2>
+<p>作者在 1,000 个仿真驾驶场景和 27 个实物布局上测试，每种方法在每个布局上各运行一次。<a href="https://arxiv.org/pdf/2612.06735#page=7">表 1 和表 3 中的闭环结果</a>如下。试验也可能超时。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">仿真碰撞率</th>
+<th style="text-align: right;">机械臂失败率</th>
+<th style="text-align: right;">机械臂成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无滤波的任务策略</td>
+<td style="text-align: right;">85.6%</td>
+<td style="text-align: right;">51.9%</td>
+<td style="text-align: right;">40.7%</td>
+</tr>
+<tr>
+<td>价值评判器 + 学习的后备策略</td>
+<td style="text-align: right;">41.9%</td>
+<td style="text-align: right;">55.6%</td>
+<td style="text-align: right;">44.4%</td>
+</tr>
+<tr>
+<td>WMPSF-H（人工设计后备策略）</td>
+<td style="text-align: right;">36.3%</td>
+<td style="text-align: right;">25.9%</td>
+<td style="text-align: right;">66.7%</td>
+</tr>
+<tr>
+<td>WMPSF-L（额外加入学习的后备策略）</td>
+<td style="text-align: right;">37.5%</td>
+<td style="text-align: right;">44.4%</td>
+<td style="text-align: right;">48.1%</td>
+</tr>
+<tr>
+<td>使用真实仿真动力学的 MPSF</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>最能说明问题的结果是：<strong>增加一个后备策略反而让性能变差</strong>。增加选项只会提高或保持预测得分的最大值。在<a href="https://arxiv.org/pdf/2612.06735#page=9">图 4</a> 中，满瓶从模型想象的恢复过程中消失了。滤波器接受了该动作，而真实的瓶子倒了。这个例子说明，预测误差会让一个危险的提案看起来仍可恢复。</p>
+<h3 id="_4">新颖性评估</h3>
+<p><a href="https://arxiv.org/abs/1905.10691">模型预测屏蔽（model predictive shielding）</a>和<a href="https://arxiv.org/abs/2304.11104">基于学习潜在轨迹的安全检查</a>都早于本文。本文最清晰的贡献在于：在线比较多个后备策略，并结合可视化预测，帮助诊断实体机器人上的决策。</p>
+<p>结果在这些任务中支持 WMPSF-H。但收益有多少来自轨迹预测本身，仍未明确。价值基线使用了不同的后备策略，并且在已有证据表明其校准不佳的情况下，仍沿用相同的零阈值。它在机械臂上每次决策耗时 0.04 秒，而 WMPSF-H 为 0.37 秒。更有说服力的比较应固定后备策略和世界模型，在留出数据上分别校准各监控器，并在相同干预率下比较失败率。这样才能检验相对于<a href="https://arxiv.org/pdf/2502.00935#page=3">学习得到的 HJ 式价值函数</a>的具体优势。</p>
+<h2 id="_5">交互演示｜看滤波器如何做决定</h2>
+<p><a href="https://iaseai-2027-psf.github.io/">项目主页</a>提供了两个交互式回放，逐步展示 WMPSF 的决策规则：<strong>Simulation → Trials</strong>（<a href="https://iaseai-2027-psf.github.io/#sim-trials">#sim-trials</a>）为小车仿真，<strong>Hardware → Trials</strong>（<a href="https://iaseai-2027-psf.github.io/#trials">#trials</a>）为 Franka 机械臂实验。该页面是审稿期间的匿名版本，arXiv 摘要中给出了链接。演示中的 <strong>Rollout-H</strong> 和 <strong>Rollout-L</strong> 即论文中的 WMPSF-H 与 WMPSF-L。</p>
+<blockquote>
+<p><strong>为什么值得看</strong>　上面的公式说明了比较<em>什么</em>；演示则直接展示被比较的计划本身。对每一次决策，都能看到想象出的未来、每条计划最薄弱的时刻，以及随后的裁决。</p>
+</blockquote>
+<h3 id="_6">画面里有什么</h3>
+<p>每个演示都在<strong>同一个初始条件下回放四种方法</strong>：Rollout-H、Rollout-L、Value（学习得到的评判器 <span class="arithmatex">\(Q\)</span> 及其学习的后备策略）以及无滤波，并保留滤波器做出的每一次决策。</p>
+<ul>
+<li><strong>左侧：真实发生了什么。</strong> 仿真中是俯视图，小车在红色障碍物之间驶向绿色目标，已走过的路径为灰线。实物实验中是模型所用的三个相机视角拼接：顶部、腕部和侧面。</li>
+<li><strong>右侧：滤波器在当前决策时想象了什么</strong>，由解码器渲染成视频。<ul>
+<li><strong>第 1 行（第 1 步）</strong> 播放"先执行提案动作块，再接各后备策略"，即计划 <span class="arithmatex">\(p_{a,\beta}\)</span>。</li>
+<li><strong>第 2 行（第 2 步）</strong> 播放"立即开始各后备策略"，即 <span class="arithmatex">\(p_\beta\)</span>。只有提案被拒绝时滤波器才需要这一行，否则它保持暂停并变暗。</li>
+<li>每条计划都有一条裕度曲线，其<strong>最小值 <span class="arithmatex">\(J\)</span> 用圆圈标出</strong>。灰色竖线标出提案动作块结束、后备策略开始的位置。</li>
+</ul>
+</li>
+<li><strong>时间轴。</strong> 蓝色为第 1 步，淡紫色为第 2 步，灰色为已执行的提案动作块，紫色为已执行的后备策略。标记点表示每一次决策，按裁决着色：<em>接受</em>、<em>干预</em>，实物实验中还有<em>拒绝但无更安全的后备策略</em>。仿真中发生碰撞的回合会额外播放 5 个时间步（1 秒），以红色阴影标出，展示随后的结果。</li>
+<li><strong>操作。</strong> 播放/暂停、拖动时间轴、调整播放速度、循环播放、跳到上一个/下一个决策（也可用方向键）、点击标记点跳转，以及在列表中选择要播放的想象计划。</li>
+</ul>
+<p>两种场景中的安全裕度定义不同。仿真中，<span class="arithmatex">\(\ell\)</span> 是预测的<strong>带符号碰撞时间</strong>，以 0.2 秒为一个时间步，上限 15 步（3 秒时域）。实物实验中，由一个学习得到的失败分类器为每个想象步打分；提案动作块为 16 步，每个后备策略再加 32 步。</p>
+<h3 id="_7">对照公式来读</h3>
+<table>
+<thead>
+<tr>
+<th>画面元素</th>
+<th>对应的方法量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>某条曲线上圈出的最小值</td>
+<td>该计划的 <span class="arithmatex">\(J(p)=\min_j \ell_j^p\)</span></td>
+</tr>
+<tr>
+<td>第 1 行中圈出的最大值</td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}=\max_{\beta}J(p_{a,\beta})\)</span></td>
+</tr>
+<tr>
+<td>第 2 行中圈出的最大值</td>
+<td><span class="arithmatex">\(J_{\mathrm{now}}=\max_{\beta}J(p_\beta)\)</span></td>
+</tr>
+<tr>
+<td><em>接受</em>标记，随后为灰色段</td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}\ge 0\)</span>：执行该动作块，然后重新决策</td>
+</tr>
+<tr>
+<td><em>干预</em>标记，随后为紫色段</td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}&lt;0\)</span> 且最好的立即后备策略得分更高：执行该后备策略直至完成</td>
+</tr>
+<tr>
+<td><em>拒绝但无更安全的后备策略</em></td>
+<td><span class="arithmatex">\(J_{\mathrm{nom}}&lt;0\)</span>，但没有立即后备策略比它更好，因此保留提案</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行对应"WMPSF 如何做决策"中的第三种情况：即使所有计划都低于阈值，滤波器仍保留提案，因为此刻停下来并不会更安全。</p>
+<h3 id="_8">值得关注的地方</h3>
+<ol>
+<li><strong>为什么会干预。</strong> 跳到一个<em>干预</em>标记，对比第 1 行和第 2 行。通常每条"先提案、再后备"的曲线都会在时域内跌破零，而某个立即开始的后备策略仍保持在零以上。这正是数值示例中"同样的动作现在可行，晚一个动作块就会失败"的效应。</li>
+<li><strong>让模型误差看得见（仿真）。</strong> 仿真画面上的虚线表示各计划的动作在<strong>真实</strong>仿真中会把小车带到哪里，颜色却按该计划的<strong>想象</strong>得分着色；叠加在想象视频上的路径则是世界模型自己的预测。两者不一致时，得分就是在错误的未来上计算的。这恰恰是安全论证假设不会发生的情况。</li>
+<li><strong>幻觉式的恢复（实物）。</strong> 论文图 4 展示了满瓶在想象的恢复过程中消失，使一个危险的动作块看起来仍可恢复。拖动 Rollout-L 的回放时，可以检查被信任的那条计划的解码视频中，物体是否消失或瞬移。</li>
+<li><strong>价值评判器隐藏了什么。</strong> Value 方法的右侧只有每次决策的标量 <span class="arithmatex">\(Q\)</span>，没有可供检查的想象未来。这是论文支持 rollout 方法的主要论据。</li>
+</ol>
+<p>页面直接写明了一个注意事项：<strong>"Imagined plans are rendered by a decoder that no decision uses."</strong>（想象的计划由解码器渲染，而决策并不使用解码器。）决策基于潜在空间预测和裕度头，因此视频只是解释决策，并不产生决策。解码瑕疵不一定是预测错误，画面清晰也不保证潜在空间的推演正确。</p>
+<h3 id="_9">项目主页上的额外数据</h3>
+<p>页面还报告了离线监控质量，这是上文闭环结果表中没有的。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Rollout-H</th>
+<th style="text-align: right;">Rollout-L</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仿真：区分危险/安全决策的 AUROC</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;">0.873</td>
+</tr>
+<tr>
+<td>仿真：阈值为 0 时的 F1</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">87.4%</td>
+<td style="text-align: right;">71.6%</td>
+</tr>
+<tr>
+<td>实物：检测到倒瓶前最后一次决策的比例</td>
+<td style="text-align: right;">52.1%</td>
+<td style="text-align: right;">37.5%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>实物：平均提前预警时间</td>
+<td style="text-align: right;">0.60 s</td>
+<td style="text-align: right;">0.22 s</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>每次决策的滤波计算时间（仿真 / 实物）</td>
+<td style="text-align: right;">0.07 s / 0.37 s</td>
+<td style="text-align: right;">0.10 s / 0.59 s</td>
+<td style="text-align: right;">0.00 s / 0.04 s</td>
+</tr>
+</tbody>
+</table>
+<p>这些数据支持"新颖性评估"中的观点：rollout 监控器区分安全与危险决策的能力优于 Value 评判器。但 Value 基线仍使用未经校准的零阈值，因此在相同校准条件下的比较仍有待完成。</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Xinlei Zhang
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../mkdocs/javascripts/katex.js"></script>
+      
+        <script src="../../../mkdocs/javascripts/lang-switch.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
