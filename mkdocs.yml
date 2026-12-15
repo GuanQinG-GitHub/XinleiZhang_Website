@@ -75,6 +75,7 @@ nav:
      - Course_Notes/Paper_Reading/index.md
      - "WMPSF (Bland et al., 2026)": Course_Notes/Paper_Reading/2026WMPSF.md
      - "TRUST (Karnik et al., 2026)": Course_Notes/Paper_Reading/2026Karnik.md
+     - "DeepSDF (Park et al., 2019)": Course_Notes/Paper_Reading/2019DeepSDF.md
    - Misc:
      - Git: Course_Notes/Others/how_to_use_git.md
      - SSH: Course_Notes/Others/how_to_use_ssh.md
